@@ -10,6 +10,8 @@ public class TextAnalyzer {
         System.out.println("Type some text to here:");
         String text = write.next();
 
-        System.out.println(CharacterCounter.countCharsFrom(text));
+        CharacterCounter charsCounter = new CharacterCounter();
+
+        System.out.println(charsCounter.countCharsFrom(text));
     }
 }

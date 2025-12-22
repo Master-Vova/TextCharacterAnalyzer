@@ -15,7 +15,8 @@ class CharacterCounterTest {
                 "l" - 2
                 "o" - 1
                 """;
-        assertEquals (expected, CharacterCounter.countCharsFrom("Hello"));
+        CharacterCounter charsCounter = new CharacterCounter();
+        assertEquals (expected, charsCounter.countCharsFrom("Hello"));
     }
 
     @Test
@@ -41,19 +42,22 @@ class CharacterCounterTest {
                 "l" - 1
                 """;
         String testingText = "Most overnight successes took a long time";
-        assertEquals (expected, CharacterCounter.countCharsFrom(testingText));
+        CharacterCounter charsCounter = new CharacterCounter();
+        assertEquals (expected, charsCounter.countCharsFrom(testingText));
     }
 
     @Test
     void emptySpaceTest() {
         String expected = "    ";
-        assertEquals (expected, CharacterCounter.countCharsFrom("    "));
+        CharacterCounter charsCounter = new CharacterCounter();
+        assertEquals (expected, charsCounter.countCharsFrom("    "));
     }
     @Test
     void nullTest() {
         String expected = "Null is sent to the formatter which isn't allowed";
+        CharacterCounter charsCounter = new CharacterCounter();
         IllegalArgumentException exception = assertThrows(IllegalArgumentException.class, () ->
-                CharacterCounter.countCharsFrom(null));
+                charsCounter.countCharsFrom(null));
         assertEquals(expected, exception.getMessage());
     }
 }
